@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Inspect Headers: x-is-logged-in & x-usertoken",
+  "version": "1.0",
+  "description": "DevTools panel that shows x-is-logged-in (response) and x-usertoken (request) parsed as JSON.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "devtools_page": "devtools.html"
+}
